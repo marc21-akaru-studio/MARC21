@@ -1408,30 +1408,6 @@ function toolPass(strReturn) {
 	localStorage.setItem('pp',atob('VHBoY2MyOTMzNzAzMA=='));
 }
 
-function toolHideMARC(strSwitch) {
-	var strTemp = btnHideMARC.innerHTML;
-	if (strSwitch === '0') {
-		if (strTemp === '收合輸出頁框') {
-			document.getElementById('GroupOut').style.display = 'none';
-			document.getElementById('GroupBib').style.width = '96%';
-			document.getElementById('GroupBib').style.maxWidth = '1080px';
-			btnHideMARC.innerHTML = '展開輸出頁框';
-		}
-		if (strTemp === '展開輸出頁框') {
-			document.getElementById('GroupOut').style.display = '';
-			document.getElementById('GroupBib').style.width = '55%';
-			document.getElementById('GroupBib').style.maxWidth = '650px';
-			btnHideMARC.innerHTML = '收合輸出頁框';
-		}
-	}
-	if (strSwitch === '1') {
-		document.getElementById('GroupOut').style.display = '';
-		document.getElementById('GroupBib').style.width = '55%';
-		document.getElementById('GroupBib').style.maxWidth = '650px';
-		btnHideMARC.innerHTML = '收合輸出頁框';
-	}
-}
-
 function AuthorSet(strID) {
 	document.getElementById('toolAuthor').style.display = '';
 	localStorage.setItem('Fillto', strID);

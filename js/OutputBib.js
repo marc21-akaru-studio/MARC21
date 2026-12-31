@@ -1,5 +1,4 @@
 function ouputMARC() {
-	toolHideMARC('1');
 	// 檢查必填欄位
 	document.getElementById('box020c').style.backgroundColor = box020c.value === '' ? 'var(--lightyellow-bg)' : 'var(--bg-color)';
 	document.getElementById('box084a').style.backgroundColor = box084a.value === '' ? 'var(--lightyellow-bg)' : 'var(--bg-color)';
