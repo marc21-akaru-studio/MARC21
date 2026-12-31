@@ -1,6 +1,16 @@
-:root{
+/* ===== 色彩與尺寸變數 ===== */
+:root {
 --fontsize: 1em;
 --fontbigsize: 1.2em;
+--font-mono: monospace, '懷源黑體 HW TW Regular', sans-serif, serif;
+--input-height: 1.4em;
+--button-padding: 7px;
+--div-padding: 2px;
+--div-margin: 3px;
+}
+
+/* 淺色 (預設) */
+:root, :root.light {
 --color: #000;
 --broder: #e2fea1;
 --bg-color: #FFF;
@@ -14,43 +24,26 @@
 --hover-brcolor: #81dec2;
 --hover-bgcolor: #5cb89c;
 --box2-bgcolor: #c4d49d;
-
---input-height: 1.4em;
---select-height: 2em;
---button-padding: 7px;
---box-padding: 0.2em;
---div-padding: 2px;
---div-margin: 3px;
 }
 
-:root.light{
---fontsize: 1em;
---fontbigsize: 1.2em;
---color: #000;
---broder: #e2fea1;
---bg-color: #FFF;
---gray-bg: #eee;
---lightpink-bg: #fcebef;
---lightyellow-bg: #f5e8cf;
---gray-word: #777;
---button-fontcolor: #FFF;
---button-brcolor: #c2de81;
---button-bgcolor: #9cb85c;
---hover-brcolor: #81dec2;
---hover-bgcolor: #5cb89c;
---box2-bgcolor: #c4d49d;
+/* 深色：系統偏好與手動切換兩處需一起修改 */
+@media (prefers-color-scheme: dark) {
+:root {
+--color: #FFF;
+--broder: #B89582;
+--bg-color: #000;
+--gray-bg: #333;
+--lightpink-bg: #957e80;
+--lightyellow-bg: #462e2e;
+--gray-word: #AAA;
+--button-brcolor: #896B2E;
+--button-bgcolor: #895B2E;
+--hover-brcolor: #493711;
+--hover-bgcolor: #492711;
+--box2-bgcolor: #52371C;
+}}
 
---input-height: 1.4em;
---select-height: 2em;
---button-padding: 7px;
---box-padding: 0.2em;
---div-padding: 2px;
---div-margin: 3px;
-}
-
-:root.dark{
---fontsize: 1em;
---fontbigsize: 1.2em;
+:root.dark {
 --color: #FFF;
 --broder: #B89582;
 --bg-color: #000;
@@ -64,24 +57,15 @@
 --hover-brcolor: #493711;
 --hover-bgcolor: #492711;
 --box2-bgcolor: #52371C;
-
---input-height: 1.4em;
---select-height: 2em;
---button-padding: 7px;
---box-padding: 0.2em;
---div-padding: 2px;
---div-margin: 3px;
 }
 
-:root.bisque{
---fontsize: 1em;
---fontbigsize: 1.2em;
+:root.bisque {
 --color: #5e2f00;
 --broder: #f7e3af;
 --bg-color: #f7e3af;
+--gray-bg: #e7d39f;
 --lightpink-bg: #fec3bd;
 --lightyellow-bg: #ffee7d;
---gray-bg: #e7d39f;
 --gray-word: #9d7c5a;
 --button-fontcolor: #FFF;
 --button-brcolor: #5e4f00;
@@ -89,480 +73,342 @@
 --hover-brcolor: #a79664;
 --hover-bgcolor: #a78664;
 --box2-bgcolor: #9B7746;
-
---input-height: 1.4em;
---select-height: 2em;
---button-padding: 7px;
---box-padding: 0.2em;
---div-padding: 2px;
---div-margin: 3px;
 }
 
-@media (prefers-color-scheme: light) {
-:root,
-:root{
---fontsize: 1em;
---fontbigsize: 1.2em;
---color: #000;
---broder: #e2fea1;
---bg-color: #FFF;
---gray-bg: #eee;
---lightpink-bg: #fcebef;
---lightyellow-bg: #f5e8cf;
---gray-word: #777;
---button-fontcolor: #FFF;
---button-brcolor: #c2de81;
---button-bgcolor: #9cb85c;
---hover-brcolor: #81dec2;
---hover-bgcolor: #5cb89c;
---box2-bgcolor: #c4d49d;
-
---input-height: 1.4em;
---select-height: 2em;
---button-padding: 7px;
---box-padding: 0.2em;
---div-padding: 2px;
---div-margin: 3px;
-}}
-
-@media (prefers-color-scheme: dark) {
-:root,
-:root{
---fontsize: 1em;
---fontbigsize: 1.2em;
---color: #FFF;
---broder: #B89582;
---bg-color: #000;
---gray-bg: #333;
---lightpink-bg: #957e80;
---lightyellow-bg: #462e2e;
---gray-word: #AAA;
---button-fontcolor: #FFF;
---button-brcolor: #896B2E;
---button-bgcolor: #895B2E;
---hover-brcolor: #493711;
---hover-bgcolor: #492711;
---box2-bgcolor: #52371C;
-
---input-height: 1.4em;
---select-height: 2em;
---button-padding: 7px;
---box-padding: 0.2em;
---div-padding: 2px;
---div-margin: 3px;
-}}
-
+/* ===== 基本元素 ===== */
 html {
 font-size: 15px;
-font-weight:400!important;
-font-family: monospace, '懷源黑體 HW TW Regular', sans-serif, serif;
-text-shadow:0.01em 0.01em 0.1em #999999 !important;
+font-weight: 400 !important;
+font-family: var(--font-mono);
+text-shadow: 0.01em 0.01em 0.1em #999999 !important;
 }
 
-body {
-background-color: var(--bg-color);}
+body { background-color: var(--bg-color); }
 
 iframe {
-margin: 0px;
-background-color: var(--bg-color);
-padding: 0px;
-border: 0px solid var(--button-brcolor);
+margin: 0;
+padding: 0;
+border: 0;
 width: 100%;
 height: 100%;
+background-color: var(--bg-color);
 }
 
-.bibTable {
+/* ===== 表格 ===== */
+.bibTable, .labTable {
 width: 96%;
-text-align: center;
-padding: 0px;
-margin: 0px;
+padding: 0;
+margin: 0;
 }
-
+.bibTable { text-align: center; }
 .labTable {
-width: 96%;
-text-align: left;
-border-collapse:collapse;
-padding: 0px;
 margin: auto;
+text-align: left;
+border-collapse: collapse;
 border: 1px solid #aaa;
 line-height: 1em;
 }
+.labTable tr { border-bottom: 1px solid #ddd; }
 
-.labTable tr {
-border-bottom: 1px solid #ddd;
+/* ===== 版面容器 ===== */
+.box, .box_left, .box_right, .select-container {
+margin: 0;
+padding: 0 0.2em;
+border: 0 solid var(--button-brcolor);
+background-color: var(--bg-color);
+line-height: 2em;
 }
-
 .box {
 position: relative;
-margin: 0px;
-background-color: var(--bg-color);
-padding: 0px 0.2em;
-border: 0px solid var(--button-brcolor);
-line-height: 2em;
-width: 100%;
-float: left;
 display: inline-block;
-}
-
-.box_left {
-position: fixed;
-margin: 0px;
-background-color: var(--bg-color);
-padding: 0px 0.2em;
-border: 0px solid var(--button-brcolor);
-line-height: 2em;
-width: 55%;
-max-width: 650px;
-height: 84%;
 float: left;
-overflow-x: hidden;
-overflow-Y: scroll;
+width: 100%;
 }
 
-.box_right {
-position: fixed;
-margin: 0px;
-background-color: var(--bg-color);
-padding: 0px 0.2em;
-border: 0px solid var(--button-brcolor);
-line-height: 2em;
-width: calc(42% - 25px);
-min-width: calc(98% - 630px - 2.5em);
-height: 84%;
-right:2em;
-float: left;
-text-align: left;
-flex-grow: 1;
-overflow-x: none;
-overflow-Y: none;
-}
-
-.box_resize  {
-background-color: var(--button-brcolor);
-width: 4px;
+/* 左側表單區／右側輸出區 (寬度由拖曳分隔線決定) */
+.box_left, .box_right {
+position: relative;
 height: 100%;
-float: left;
-cursor: ew-resize;
+box-sizing: border-box;
+}
+.box_left {
+flex: 0 0 var(--bib-width, min(55%, 650px));
+min-width: 360px;
+max-width: calc(100% - 390px);
+overflow: hidden scroll;
+}
+.box_right {
+flex: 1 1 0;
+min-width: 0;
+text-align: left;
 }
 
-.box_resize:hover  {
-background-color: var(--box2-bgcolor);
+/* 分隔線 */
+.box_resize {
+flex: 0 0 6px;
+align-self: stretch;
+margin: 0 4px;
+border-radius: 3px;
+background-color: var(--button-brcolor);
+cursor: col-resize;
+touch-action: none;
+}
+.box_resize:hover, .box_resize.dragging { background-color: var(--box2-bgcolor); }
+
+#GroupMain {
+position: fixed;
+top: 5%;
+left: 0;
+width: 100%;
+height: 84%;
+box-sizing: border-box;
+padding: 0 0.5em;
+display: flex;
+align-items: flex-start;
+}
+#GroupMARC {
+width: 100%;
+height: 98%;
+box-sizing: border-box;
+}
+#showMARC {
+width: 96%;
+height: calc(100% - 3.5em);
+overflow: scroll;
+font-size: var(--fontbigsize);
+}
+
+/* 浮動輸出頁框 */
+#GroupMain.floating .box_left { flex: 1 1 100%; max-width: none; }
+#GroupMain.floating .box_resize { display: none; }
+#GroupMain.floating.out-hidden .box_right { display: none; }
+#GroupMain.floating .box_right {
+position: fixed;
+z-index: 900;
+width: 40vw;
+height: 55vh;
+min-width: 380px;
+min-height: 200px;
+max-width: 100vw;
+max-height: 85vh;
+padding: 0 0 10px; /* 下方留白供右下角縮放控點使用 */
+border-width: 2px;
+border-radius: 6px;
+box-shadow: 3px 3px 9px var(--gray-word);
+overflow: hidden;
+resize: both;
+}
+#GroupMain.floating #GroupMARC {
+height: 100%;
+margin: 0;
+border: 0;
+cursor: move;
+touch-action: none;
 }
 
 .zi_box_1 {
 position: relative;
-margin: 0.2em 0px;
-background-color: var(--bg-color);
+float: left;
+width: 100%;
+margin: 0.2em 0;
 padding: 0.2em;
 border: 1px solid var(--button-brcolor);
-width: 100%;
-float: left;
 border-radius: 5px;
+background-color: var(--bg-color);
 }
-
 .zi_box_1 .zi_box_2 {
 position: absolute;
 display: inline-block;
 top: -0.1em;
-left: 0px;
-padding: 0 0.8em;
+left: 0;
 height: 1.6em;
-line-height: 25px;
+padding: 0 0.8em;
+border-radius: 5px 0;
 background: var(--box2-bgcolor);
 color: var(--button-fontcolor);
-border-radius: 5px 0 5px 0;
 font-size: 0.9em;
+line-height: 25px;
 }
 
-.button {
+/* ===== 按鈕與分頁鈕 ===== */
+.button, .btn_Group, .btn_Group_now {
 display: flex;
 align-items: center;
 justify-content: center;
-font-family: sans-serif;
-font-size: var(--fontsize);
-color: var(--button-fontcolor);
-fill: var(--button-fontcolor);
+height: 0.6em;
 margin: var(--div-margin);
 padding: var(--button-padding);
 border: 2px solid var(--button-brcolor);
-width: 80%;
-height: 0.6em;
 background-color: var(--button-bgcolor);
+color: var(--button-fontcolor);
+font-family: sans-serif;
+font-size: var(--fontsize);
 cursor: pointer;
-border-radius: 7px;}
-
-.button:hover {
-border: 2px solid var(--hover-brcolor);
+}
+.button {
+width: 80%;
+border-radius: 7px;
+fill: var(--button-fontcolor);
+}
+.btn_Group, .btn_Group_now {
+width: 85%;
+text-align: center;
+border-bottom-width: 0;
+border-radius: 7px 7px 0 0;
+}
+.btn_Group { opacity: 0.6; }
+.btn_Group_now { cursor: default; }
+.button:hover, .btn_Group:hover {
+border-color: var(--hover-brcolor);
 background-color: var(--hover-bgcolor);
 }
-
 .button:disabled {
-color: var(--button-fontcolor);
 background-color: var(--button-bgcolor);
 opacity: 0.6;
 }
 
-.btn_Group {
-font-family: sans-serif;
-font-size: var(--fontsize);
-color: var(--button-fontcolor);
-margin: var(--div-margin);
-padding: var(--button-padding);
-border-top: 2px solid var(--button-brcolor);
-border-left: 2px solid var(--button-brcolor);
-border-right: 2px solid var(--button-brcolor);
-border-bottom: 0px;
-width: 85%;
-height: 0.6em;
-text-align: center;
-background-color: var(--button-bgcolor);
-display: flex;
-justify-content: center;
-align-items: center;
-cursor: pointer;
-border-radius: 7px 7px 0px 0px;
-opacity: 0.6;}
-
-.btn_Group:hover {
-border-top: 2px solid var(--hover-brcolor);
-border-left: 2px solid var(--hover-brcolor);
-border-right: 2px solid var(--hover-brcolor);
-border-bottom: 0px;
-background-color: var(--hover-bgcolor);
-}
-
-.btn_Group_now {
-font-family: sans-serif;
-font-size: var(--fontsize);
-color: var(--button-fontcolor);
-margin: var(--div-margin);
-padding: var(--button-padding);
-border-top: 2px solid var(--button-brcolor);
-border-left: 2px solid var(--button-brcolor);
-border-right: 2px solid var(--button-brcolor);
-border-bottom: 0px;
-width: 85%;
-height: 0.6em;
-text-align: center;
-background-color: var(--button-bgcolor);
-display: flex;
-justify-content: center;
-align-items: center;
-cursor: default;
-border-radius: 7px 7px 0px 0px;}
-
-.selectBox {
-background-color: var(--bg-color);
-font-family: monospace, '懷源黑體 HW TW Regular', sans-serif, serif;
-color: var(--color);
-padding: var(--div-padding);
-margin: var(-div-margin);
-height: var(--sellect-height);
-width: 85%;
-border-radius: 6px;
-border: none;
+/* ===== 表單元件 ===== */
+.selectBox, .inputbox, .select-container select {
 border: 2px solid var(--button-brcolor);
-outline: none;
-font-size: var(--fontsize);}
-
-.selectBox:focus {
-border: 2px solid var(--hover-brcolor);
-}
-
-/*.selectBox_muti {
-background-color: var(--bg-color);
-font-family: monospace, '懷源黑體 HW TW Regular', sans-serif, serif;
-color: var(--color);
-padding: var(--div-padding);
-margin: var(-div-margin);
-height: var(--sellect-height);
-width: 85%;
 border-radius: 6px;
-border: none;
-border: 2px solid var(--button-brcolor);
+background-color: var(--bg-color);
+color: var(--color);
+font-family: var(--font-mono);
+font-size: var(--fontsize);
+}
+.selectBox, .select-container select {
+padding: var(--div-padding);
 outline: none;
-font-size: var(--fontsize);}
-
-.selectBox_muti:focus {
-border: 2px solid var(--hover-brcolor);
-}*/
-
+}
+.selectBox { width: 85%; }
 .inputbox {
-color: var(--color);
-background-color: var(--bg-color);
-padding: var(--div-margin);
-margin: var(--div-margin);
-height: var(--input-height);
 width: 85%;
-border-radius: 6px;
-border: 2px solid var(--button-brcolor);
-outline: none;
-overflow:none;
-font-family: monospace, '懷源黑體 HW TW Regular', sans-serif, serif;
-font-size: var(--fontsize);
-white-space:pre;
-resize:none;
-}
-
-.inputbox:focus {
-border: 2px solid var(--hover-brcolor);
-}
-
-.inputbox:disabled {
-background-color: var(--gray-bg);
-}
-
-.input_white {
-color: var(--color);
-background-color: var(--bg-color);
-padding: var(--div-margin);
-margin: var(--div-margin);
 height: var(--input-height);
-width: 4em;
-border-radius: 6px;
-border: none;
-outline: none;
-font-family: monospace, '懷源黑體 HW TW Regular', sans-serif, serif;
-font-size: var(--fontsize);
-position:absolute;
-top: 2px;
-height:1.05em;
-overflow:scroll;
-white-space:pre;
-resize:none;
-}
-
-.tipsbox {
-color:var(--gray-word);
-background-color: var(--bg-color);
-padding: var(--div-margin);
 margin: var(--div-margin);
-height: 0.8em;
-border-radius: 6px;
-border:0px;
+padding: var(--div-margin);
 outline: none;
-font-family: monospace, '懷源黑體 HW TW Regular', sans-serif, serif;
-font-size: 0.8em;
-line-height: 0.8em;
-text-align:left;
-overflow:hidden;
 white-space: pre;
-text-overflow:ellipsis;
-position:fixed;
-bottom:2%;
+resize: none;
 }
+.selectBox:focus, .inputbox:focus, .select-container select:focus {
+border-color: var(--hover-brcolor);
+}
+.inputbox:disabled { background-color: var(--gray-bg); }
 
-.tipsbox:hover{
-border: 2px solid var(--button-brcolor);
-box-shadow:3px 3px 9px var(--gray-word);
-font-size:var(--fontbigsize);
-display:inline;
-line-height:1em;
-max-width:40%;
-text-overflow:auto;
-overflow:inherit;
-white-space:pre-wrap;
-height:auto;
-} 
+/* 下拉選單 + 可自行輸入欄位 */
+.select-container {
+position: relative;
+display: inline-block;
+}
+.select-container select { width: 100%; }
+
+.select-container input, .input_white {
+position: absolute;
+margin: var(--div-margin);
+padding: var(--div-margin);
+border: none;
+border-radius: 6px;
+outline: none;
+background-color: var(--bg-color);
+color: var(--color);
+font-family: var(--font-mono);
+font-size: var(--fontsize);
+}
+.select-container input {
+top: 2pt;
+left: 3pt;
+width: calc(100% - 2.3em);
+height: 1em;
+white-space: nowrap;
+}
+.input_white {
+top: 2px;
+width: 4em;
+height: 1.05em;
+overflow: scroll;
+white-space: pre;
+resize: none;
+}
 
 .chkBox[type=checkbox] {
+display: inline-block;
 width: 1em;
 height: 1em;
-background-color: var(--bg-color);
 margin: var(--div-margin);
-border-radius: 6px;
-border: none;
-border: 2px solid var(--button-brcolor);
 padding: var(--div-padding);
+border: 2px solid var(--button-brcolor);
+border-radius: 6px;
 outline: none;
-font-size: var(--fontsize);
-display: inline-block;
+background-color: var(--bg-color);
 color: var(--color);
-user-select: none;}
-
-.chkBox[type=checkbox]:focus {
-border: 2px solid var(--hover-brcolor);
+font-size: var(--fontsize);
+user-select: none;
 }
-
+.chkBox[type=checkbox]:focus { border-color: var(--hover-brcolor); }
 .chkBox[type=checkbox]:checked {
 color: var(--bg-color);
-background-color: var(--button-bgcolor);}
+background-color: var(--button-bgcolor);
+}
 
 .labeltext {
 color: var(--color);
-font-size: var(--fontsize);}
-
-.toolstyle {
-text-align:center;
-position: absolute;
-top:15vh;
-right:60vh;
-width:120px;
-padding: var(--div-padding);
-border:2px solid var(--button-brcolor);
-border-cellspacing:collpase;
-background-color: var(--bg-color);
-border-radius:6px;
-box-shadow:3px 3px 9px var(--gray-word);
-z-index:998;
-}
-
-.divshadow{
-position: absolute;
-top:0px;
-left:0px;
-width:100%;
-height:100%;
-padding: 0px;
-border: 0px;
-z-index:997;
-}
-
-.select-container {
-  position: relative;
-  display: inline-block;
-margin: 0px;
-background-color: var(--bg-color);
-padding: 0px 0.2em;
-border: 0px solid var(--button-brcolor);
-line-height: 2em;
-float: none;
-}
-
-.select-container select {
-  outline: none;
-height: var(--sellect-height);
-width: 100%;
-background-color: var(--bg-color);
-font-family: monospace, '懷源黑體 HW TW Regular', sans-serif, serif;
-color: var(--color);
-padding: var(--div-padding);
-margin: var(-div-margin);
-border-radius: 6px;
-border: 2px solid var(--button-brcolor);
 font-size: var(--fontsize);
 }
 
-.select-container select :focus {
-border: 2px solid var(--hover-brcolor);
-}
-
-.select-container input {
-  position: absolute;
-  top: 2pt;
-  left: 3pt;
-  width: calc(100% - 2.3em);
-  height: var(--input-height);
-  height: 1em;
-  /*opacity: 0;*/
-color: var(--color);
-background-color: var(--bg-color);
-padding: var(--div-margin);
+/* ===== 說明列 ===== */
+.tipsbox {
+position: fixed;
+bottom: 2%;
+height: 0.8em;
 margin: var(--div-margin);
+padding: var(--div-margin);
+border: 0;
 border-radius: 6px;
-border: none;
 outline: none;
-font-family: monospace, '懷源黑體 HW TW Regular', sans-serif, serif;
-font-size: var(--fontsize);
-white-space: nowrap;
+background-color: var(--bg-color);
+color: var(--gray-word);
+font-family: var(--font-mono);
+font-size: 0.8em;
+line-height: 0.8em;
+text-align: left;
+white-space: pre;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+.tipsbox:hover {
+display: inline;
+height: auto;
+max-width: 40%;
+border: 2px solid var(--button-brcolor);
+box-shadow: 3px 3px 9px var(--gray-word);
+font-size: var(--fontbigsize);
+line-height: 1em;
+white-space: pre-wrap;
+overflow: inherit;
+}
+
+/* ===== 彈出工具窗 ===== */
+.toolstyle {
+position: absolute;
+top: 15vh;
+right: 60vh;
+z-index: 998;
+width: 120px;
+padding: var(--div-padding);
+border: 2px solid var(--button-brcolor);
+border-radius: 6px;
+background-color: var(--bg-color);
+box-shadow: 3px 3px 9px var(--gray-word);
+text-align: center;
+}
+
+.divshadow {
+position: absolute;
+top: 0;
+left: 0;
+z-index: 997;
+width: 100%;
+height: 100%;
+padding: 0;
+border: 0;
 }
