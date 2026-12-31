@@ -37,7 +37,7 @@
 			</div>
 		</div><br>
 		<!--主要輸入/出區-->
-		<div class="box" id="GroupMain" style="width:98%;height:82%;position:fixed; top:5%; left:0%;display:inline-flex;flex-wrap:nowrap;align-items:start;">
+		<div class="box" id="GroupMain">
 			<!--輸入區-->
 			<div class="box_left" id="GroupBib">
 			<!--008段 / Show008-->
@@ -979,11 +979,11 @@
 				</div>
 			</div><br>
 		</div>
-		<!--更改欄寬(暫時停用)-->
-		<div class="box_resize" id="GroupResize" style="display:none;"></div>
+		<!--拖曳調整欄寬-->
+		<div class="box_resize" id="GroupResize" title="拖曳調整寬度，連按兩下恢復預設"></div>
 		<!--輸出MARC21-->
 		<div class="box_right" id="GroupOut">
-		<div class="zi_box_1" id="GroupMARC" style="width:100%;height:98%;">
+		<div class="zi_box_1" id="GroupMARC">
 			<span class="zi_box_2">輸出資料</span>
 			<div class="button" style="width:1em;float:right;" onclick="switchFontSize('Small')" onfocus="showTips('sizeBig','')"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M200-440v-80h560v80H200Z"/></svg></div>
 			<div class="button" style="width:1em;float:right;" onclick="switchFontSize('Big')" onfocus="showTips('sizeBig','')"><svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg></div>
@@ -994,7 +994,7 @@
 					<option value="MARCEdit">MARCEdit</option>
 				</select><br>
 			</div><br>
-			<textarea id="showMARC" class="inputbox" style="height: 93%;width:96%;overflow: scroll;font-size:var(--fontbigsize);resize:none;" onfocus="showTips('showMARC','')"></textarea>
+			<textarea id="showMARC" class="inputbox" onfocus="showTips('showMARC','')"></textarea>
 		</div><br></div><br>
 		</div><br>
 		<!--底端工具列-->
@@ -1018,7 +1018,8 @@
 					<td style="width:46%;"><div id="btnAddStack" class="button" onclick="toolDisplay('toolAddStack')" style="width:8em;">加入館藏段</div></td>
 					<td style="width:46%;">
 							<div style="margin-end:1rem;">
-							<div id="btnHideMARC" class="button" onclick="toolHideMARC('0')" style="width:8em;">收合輸出頁框</div></div></td>
+							<div id="btnHideMARC" class="button" onclick="toggleFloatMARC()" style="width:8em;">浮動輸出頁框</div></div></td>
+					<td><div id="btnToggleMARC" class="button" onclick="toggleShowMARC()" style="width:8em;display:none;">隱藏輸出頁框</div></td>
 					<td style="width:4%;"></td>
 				</tr>
 			</table>
@@ -1314,6 +1315,9 @@
 
 		<!--繁轉簡 / bookmarklet_cn-->
 		<script src="js/bookmarklet_cn.js"></script>
+
+		<!--版面控制：拖曳欄寬、浮動輸出頁框 / Layout-->
+		<script src="js/Layout.js"></script>
 
 		<!--1.0.1.1版 導入1xx/7xx分欄4符合RDA規範 2024/8/19-->
 		<!--1.0.0.1版 正式版上線 2023/9/23-->
