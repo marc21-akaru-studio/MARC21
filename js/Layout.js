@@ -1,4 +1,5 @@
-// 版面控制：拖曳調整左右欄寬、浮動／固定輸出頁框
+// 版面控制：拖曳調整左右欄寬、浮動／固定／隱藏輸出頁框
+// 為相容舊版瀏覽器，只使用 ES5 語法與滑鼠／觸控事件
 (function () {
 	'use strict';
 	var KEY = 'marc21.layout';
@@ -10,6 +11,11 @@
 	var btn = document.getElementById('btnHideMARC');
 	var btnShow = document.getElementById('btnToggleMARC');
 
+	// 浮動頁框右下角的縮放控點 (不用 CSS resize，舊版瀏覽器與 iOS 不支援)
+	var grip = document.createElement('div');
+	grip.className = 'box_grip';
+	out.appendChild(grip);
+
 	// 記住使用者的設定 (localStorage 無法使用時仍可正常操作)
 	var state = {};
 	try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
@@ -17,50 +23,70 @@
 		try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
 	}
 
+	// ----- 共用拖曳 (滑鼠 + 觸控) -----
+	var touchOpt = false;
+	try {
+		window.addEventListener('test', null, Object.defineProperty({}, 'passive', {
+			get: function () { touchOpt = { passive: false }; }
+		}));
+	} catch (e) {}
+
 	// 按住 target 拖曳：start 回傳 move(dx, dy)，回傳 null 表示不拖曳
 	function draggable(target, start) {
-		target.addEventListener('pointerdown', function (e) {
-			if (e.button !== 0) return;
+		function begin(e) {
+			var isTouch = e.type === 'touchstart';
+			if (!isTouch && e.button !== 0) return;
+			var first = isTouch ? e.touches[0] : e;
+			var x = first.clientX, y = first.clientY;
 			var move = start(e);
 			if (!move) return;
 			e.preventDefault();
-			target.setPointerCapture(e.pointerId);
-			target.classList.add('dragging');
-			function onMove(ev) { move(ev.clientX - e.clientX, ev.clientY - e.clientY); }
+			var moveType = isTouch ? 'touchmove' : 'mousemove';
+			var endTypes = isTouch ? ['touchend', 'touchcancel'] : ['mouseup'];
+			function onMove(ev) {
+				if (!isTouch && ev.buttons === 0) { onEnd(); return; } // 在視窗外放開
+				var p = isTouch ? ev.touches[0] : ev;
+				ev.preventDefault();
+				move(p.clientX - x, p.clientY - y);
+			}
 			function onEnd() {
-				target.classList.remove('dragging');
-				target.removeEventListener('pointermove', onMove);
-				target.removeEventListener('lostpointercapture', onEnd);
+				target.className = target.className.replace(' dragging', '');
+				document.removeEventListener(moveType, onMove, isTouch ? touchOpt : false);
+				for (var i = 0; i < endTypes.length; i++) document.removeEventListener(endTypes[i], onEnd, false);
 				save();
 			}
-			target.addEventListener('pointermove', onMove);
-			target.addEventListener('lostpointercapture', onEnd);
-		});
+			target.className += ' dragging';
+			document.addEventListener(moveType, onMove, isTouch ? touchOpt : false);
+			for (var i = 0; i < endTypes.length; i++) document.addEventListener(endTypes[i], onEnd, false);
+		}
+		target.addEventListener('mousedown', begin, false);
+		target.addEventListener('touchstart', begin, touchOpt);
 	}
 
+	function clamp(v, min, max) { return Math.max(min, Math.min(v, max)); }
+
 	// ----- 左右欄寬 -----
-	// 最小、最大寬度由 CSS 的 min-width / max-width 限制
+	// 有自訂寬度且非浮動時才寫入行內樣式，其餘交給 CSS
 	function applyWidth() {
-		if (state.width) main.style.setProperty('--bib-width', state.width + 'px');
-		else main.style.removeProperty('--bib-width');
+		var use = state.width && !state.floating;
+		bib.style.flexBasis = use ? state.width + 'px' : '';
+		bib.style.maxWidth = use ? 'calc(100% - 390px)' : '';
 	}
 	draggable(handle, function () {
-		var startWidth = bib.getBoundingClientRect().width;
+		var startWidth = bib.offsetWidth;
 		return function (dx) {
-			state.width = Math.max(1, Math.round(startWidth + dx)); // 負值會讓 CSS 失效
+			state.width = Math.max(1, startWidth + dx); // 負值會讓 CSS 失效
 			applyWidth();
-			state.width = Math.round(bib.getBoundingClientRect().width); // 存限制後的實際寬度
+			state.width = bib.offsetWidth; // 存限制後的實際寬度
 		};
 	});
 	handle.addEventListener('dblclick', function () { // 連按兩下恢復預設寬度
 		delete state.width;
 		applyWidth();
 		save();
-	});
+	}, false);
 
 	// ----- 浮動輸出頁框 -----
-	function clamp(v, min, max) { return Math.max(min, Math.min(v, max)); }
-
 	// 視窗位置限制在上、下工具列之間
 	function placeFloat(left, top) {
 		var w = out.offsetWidth || window.innerWidth * 0.4;
@@ -71,9 +97,16 @@
 		out.style.top = state.top + 'px';
 	}
 
+	function applyClass() {
+		main.className = main.className.replace(/ (floating|out-hidden)/g, '') +
+			(state.floating ? ' floating' : '') +
+			(state.floating && state.hidden ? ' out-hidden' : '');
+	}
+
 	function setFloating(on) {
 		state.floating = on;
-		main.classList.toggle('floating', on);
+		applyClass();
+		applyWidth();
 		btn.textContent = on ? '固定輸出頁框' : '浮動輸出頁框';
 		btnShow.style.display = on ? '' : 'none'; // 只在浮動時顯示
 		if (on) {
@@ -94,11 +127,16 @@
 	// ----- 隱藏／顯示浮動頁框 -----
 	function setHidden(hide) {
 		state.hidden = !!hide;
-		main.classList.toggle('out-hidden', state.hidden);
+		applyClass();
 		btnShow.textContent = state.hidden ? '顯示輸出頁框' : '隱藏輸出頁框';
 		// 隱藏期間視窗大小可能改變，顯示時重新確認位置
 		if (!state.hidden && state.floating) placeFloat(state.left, state.top);
 	}
+
+	window.toggleFloatMARC = function () {
+		setFloating(!state.floating);
+		save();
+	};
 
 	window.toggleShowMARC = function () {
 		setHidden(!state.hidden);
@@ -108,33 +146,38 @@
 	// 按「併入MARC21」時自動顯示，才看得到輸出結果
 	document.getElementById('btnMARCoutput').addEventListener('click', function () {
 		if (state.floating && state.hidden) window.toggleShowMARC();
-	});
+	}, false);
 
-	window.toggleFloatMARC = function () {
-		setFloating(!state.floating);
-		save();
-	};
-
-	// 浮動時按住頁框空白處或標題可移動 (按鈕、選單、文字框除外)
-	draggable(marc, function (e) {
-		if (!state.floating || e.target.closest('.button, select, textarea')) return null;
-		var rect = out.getBoundingClientRect();
-		return function (dx, dy) { placeFloat(rect.left + dx, rect.top + dy); };
-	});
-
-	// 記住右下角拉出的視窗大小 (瀏覽器縮放時會寫入 style.width / height)
-	if (window.ResizeObserver) {
-		new ResizeObserver(function () {
-			if (!state.floating || !out.offsetWidth) return;
-			if (out.style.width) state.w = parseInt(out.style.width, 10);
-			if (out.style.height) state.h = parseInt(out.style.height, 10);
-			save();
-		}).observe(out);
+	// 點到的是按鈕、選單或文字框時不拖曳視窗
+	function isControl(el) {
+		for (; el && el !== marc; el = el.parentNode) {
+			if (/^(SELECT|OPTION|TEXTAREA|INPUT)$/.test(el.nodeName)) return true;
+			if (/(^| )button( |$)/.test(el.getAttribute('class') || '')) return true;
+		}
+		return false;
 	}
+
+	// 浮動時按住頁框空白處或標題可移動
+	draggable(marc, function (e) {
+		if (!state.floating || isControl(e.target)) return null;
+		var left = out.offsetLeft, top = out.offsetTop;
+		return function (dx, dy) { placeFloat(left + dx, top + dy); };
+	});
+
+	// 拖曳右下角控點改變視窗大小
+	draggable(grip, function () {
+		var w = out.offsetWidth, h = out.offsetHeight;
+		return function (dx, dy) {
+			state.w = Math.round(clamp(w + dx, 380, window.innerWidth - out.offsetLeft));
+			state.h = Math.round(clamp(h + dy, 200, window.innerHeight * 0.9 - out.offsetTop));
+			out.style.width = state.w + 'px';
+			out.style.height = state.h + 'px';
+		};
+	});
 
 	window.addEventListener('resize', function () {
 		if (state.floating && !state.hidden) placeFloat(state.left, state.top);
-	});
+	}, false);
 
 	applyWidth();
 	if (state.floating) setFloating(true);
