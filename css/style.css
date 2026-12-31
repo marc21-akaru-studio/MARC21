@@ -132,10 +132,11 @@ height: 100%;
 box-sizing: border-box;
 }
 .box_left {
-flex: 0 0 var(--bib-width, min(55%, 650px));
+flex: 0 0 55%;
 min-width: 360px;
-max-width: calc(100% - 390px);
-overflow: hidden scroll;
+max-width: 650px; /* 預設寬度上限；拖曳後由 Layout.js 覆寫 */
+overflow-x: hidden; /* 分開寫，舊版瀏覽器不支援雙值 overflow */
+overflow-y: scroll;
 }
 .box_right {
 flex: 1 1 0;
@@ -196,7 +197,21 @@ border-width: 2px;
 border-radius: 6px;
 box-shadow: 3px 3px 9px var(--gray-word);
 overflow: hidden;
-resize: both;
+}
+/* 右下角縮放控點 */
+.box_grip { display: none; }
+#GroupMain.floating .box_grip {
+display: block;
+position: absolute;
+right: 0;
+bottom: 0;
+width: 0;
+height: 0;
+border-style: solid;
+border-width: 0 0 16px 16px;
+border-color: transparent transparent var(--button-brcolor) transparent;
+cursor: nwse-resize;
+touch-action: none;
 }
 #GroupMain.floating #GroupMARC {
 height: 100%;
